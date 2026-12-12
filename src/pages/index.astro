@@ -324,7 +324,13 @@ import MainLayout from '@/layouts/MainLayout.astro';
                     value="townhome"
                     data-en="Townhome"
                     data-es="Casa adosada">Townhome</option
-                  ><option value="condo" data-en="Condo" data-es="Condominio">Condo</option></select
+                  ><option value="condo" data-en="Condo" data-es="Condominio">Condo</option><option
+                    value="manufactured"
+                    data-en="Manufactured"
+                    data-es="Prefabricada">Manufactured</option
+                  ><option value="multi-family" data-en="Multi-family" data-es="Multifamiliar"
+                    >Multi-family</option
+                  ></select
                 ><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"
                   ><path
                     d="m4 6 4 4 4-4"
@@ -387,6 +393,11 @@ import MainLayout from '@/layouts/MainLayout.astro';
                 ><span data-en="Search radius" data-es="Radio de búsqueda">Search radius</span
                 ></span
               >
+              <span
+                class="field-hint"
+                data-en="Applied to GPS searches"
+                data-es="Se aplica a búsquedas GPS">Applied to GPS searches</span
+              >
               <span class="select-wrap"
                 ><select id="radius" name="radius"
                   ><option value="5" data-en="5 miles" data-es="5 millas">5 miles</option><option
@@ -406,6 +417,25 @@ import MainLayout from '@/layouts/MainLayout.astro';
                     stroke-linejoin="round"></path></svg
                 ></span
               >
+            </label>
+            <label class="field-group" for="min-rent-input">
+              <span
+                class="field-label"
+                data-en="Minimum monthly rent"
+                data-es="Alquiler mensual mínimo">Minimum monthly rent</span
+              >
+              <input
+                id="min-rent-input"
+                name="minRent"
+                type="number"
+                min="0"
+                max="100000"
+                step="100"
+                placeholder="No minimum"
+                data-placeholder-en="No minimum"
+                data-placeholder-es="Sin mínimo"
+                inputmode="numeric"
+              />
             </label>
           </div>
 
@@ -452,10 +482,11 @@ import MainLayout from '@/layouts/MainLayout.astro';
           </div>
           <p
             class="form-disclaimer"
-            data-en="Search preview only. Live rental listings are not connected yet."
-            data-es="Vista previa de búsqueda. Los anuncios de alquiler en vivo aún no están conectados."
+            data-en="Listings are provided by RentCast and may change. RentCast does not provide listing photos or direct listing URLs in this response."
+            data-es="Los anuncios son proporcionados por RentCast y pueden cambiar. Esta respuesta de RentCast no incluye fotos ni enlaces directos a anuncios."
           >
-            Search preview only. Live rental listings are not connected yet.
+            Listings are provided by RentCast and may change. RentCast does not provide listing
+            photos or direct listing URLs in this response.
           </p>
         </form>
 
@@ -489,21 +520,24 @@ import MainLayout from '@/layouts/MainLayout.astro';
           <div>
             <h3
               id="empty-title"
-              data-en="Live listings are coming soon"
-              data-es="Los anuncios en vivo llegarán pronto"
+              data-en="Search live rental listings"
+              data-es="Busca anuncios de alquiler actuales"
             >
-              Live listings are coming soon
+              Search live rental listings
             </h3><p
               id="empty-description"
-              data-en="This is a search preview, not a listing feed. Verified rental sources are not connected, so no properties are shown."
-              data-es="Esta es una vista previa de búsqueda, no un listado de anuncios. Las fuentes verificadas aún no están conectadas, por eso no mostramos viviendas."
+              data-en="Enter a ZIP code, a city and state, or use GPS to search RentCast's current active rental records."
+              data-es="Escribe un código postal, una ciudad y estado, o usa el GPS para buscar anuncios activos en RentCast."
             >
-              This is a search preview, not a listing feed. Verified rental sources are not
-              connected, so no properties are shown.
+              Enter a ZIP code, a city and state, or use GPS to search RentCast's current active
+              rental records.
             </p>
           </div>
-          <span class="preview-badge" data-en="PREVIEW" data-es="VISTA PREVIA">PREVIEW</span>
+          <span class="preview-badge" data-en="RENTCAST" data-es="RENTCAST">RENTCAST</span>
         </div>
+        <section id="rental-results" class="rental-results" aria-label="Rental listings" hidden>
+          <div id="listing-results" class="listing-results"></div>
+        </section>
       </div>
     </section>
 
@@ -587,16 +621,32 @@ import MainLayout from '@/layouts/MainLayout.astro';
   </div>
 
   <script>
+    import { createElement } from 'react';
+    import { createRoot } from 'react-dom/client';
+    import { ListingResults } from '@/components/ListingResults';
+    import type { RentalSearchResponse } from '@/components/listing-types';
     const languageButtons = document.querySelectorAll<HTMLButtonElement>('[data-language]');
     const translations = {
       en: {
         searches: (count: number) => `${count} ${count === 1 ? 'search' : 'searches'} this visit`,
-        loading: 'Preparing your search…',
-        emptyTitle: 'Live listings are coming soon',
+        emptyTitle: 'No rentals matched your search',
         emptyDescription:
-          'This is a search preview, not a listing feed. Verified rental sources are not connected, so no properties are shown.',
+          'Try a wider area or adjust your filters. Results come directly from RentCast.',
         locationError: 'Add a city or ZIP code, or use your current location.',
         zipError: 'Enter a valid five-digit ZIP code.',
+        cityStateError: 'Enter a city followed by a two-letter state, such as Austin, TX.',
+        locationConflict: 'Choose one location: city, ZIP code, or GPS coordinates.',
+        rentRangeError: 'Minimum rent must not exceed your maximum budget.',
+        apiError: 'Rental search is unavailable right now. Please try again.',
+        noMatches: (count: number) => `${count} rentals found`,
+        pageLabel: (page: number, totalPages: number | null) =>
+          totalPages === null ? `Page ${page}` : `Page ${page} of ${Math.max(1, totalPages)}`,
+        studio: 'Studio',
+        bedroom: (count: number) => `${count} ${count === 1 ? 'bedroom' : 'bedrooms'}`,
+        bathroom: (count: number) => `${count} ${count === 1 ? 'bath' : 'baths'}`,
+        perMonth: '/ month',
+        addressUnavailable: 'Address details unavailable',
+        providerSource: 'RentCast listing data',
         gpsSuccess: 'Current location added to your search area.',
         gpsDenied: 'Location access is unavailable. Enter a city or ZIP code instead.',
         gpsUnsupported: 'Location is not supported here. Enter a city or ZIP code instead.',
@@ -605,12 +655,25 @@ import MainLayout from '@/layouts/MainLayout.astro';
       es: {
         searches: (count: number) =>
           `${count} ${count === 1 ? 'búsqueda' : 'búsquedas'} en esta visita`,
-        loading: 'Preparando tu búsqueda…',
-        emptyTitle: 'Los anuncios en vivo llegarán pronto',
+        emptyTitle: 'No encontramos alquileres con esos filtros',
         emptyDescription:
-          'Esta es una vista previa de búsqueda, no un listado de anuncios. Las fuentes verificadas aún no están conectadas, por eso no mostramos viviendas.',
+          'Prueba un área más amplia o cambia los filtros. Los resultados provienen directamente de RentCast.',
         locationError: 'Escribe una ciudad o código postal, o usa tu ubicación actual.',
         zipError: 'Escribe un código postal válido de cinco dígitos.',
+        cityStateError:
+          'Escribe una ciudad seguida de la abreviatura estatal, por ejemplo Austin, TX.',
+        locationConflict: 'Elige una ubicación: ciudad, código postal o coordenadas GPS.',
+        rentRangeError: 'El alquiler mínimo no puede superar tu presupuesto máximo.',
+        apiError: 'La búsqueda no está disponible ahora. Inténtalo de nuevo.',
+        noMatches: (count: number) => `${count} alquileres encontrados`,
+        pageLabel: (page: number, totalPages: number | null) =>
+          totalPages === null ? `Página ${page}` : `Página ${page} de ${Math.max(1, totalPages)}`,
+        studio: 'Estudio',
+        bedroom: (count: number) => `${count} ${count === 1 ? 'habitación' : 'habitaciones'}`,
+        bathroom: (count: number) => `${count} baños`,
+        perMonth: '/ mes',
+        addressUnavailable: 'Dirección no disponible',
+        providerSource: 'Datos de anuncios de RentCast',
         gpsSuccess: 'Ubicación actual añadida a tu búsqueda.',
         gpsDenied: 'No se puede acceder a tu ubicación. Escribe una ciudad o código postal.',
         gpsUnsupported: 'La ubicación no está disponible aquí. Escribe una ciudad o código postal.',
@@ -621,9 +684,16 @@ import MainLayout from '@/layouts/MainLayout.astro';
 
     let activeLanguage: 'en' | 'es' = 'en';
     let searchCount = 0;
-    let searchTimer: number | undefined;
     let activeError:
-      'locationError' | 'zipError' | 'gpsDenied' | 'gpsUnsupported' | 'gpsTimeout' | undefined;
+      | 'locationError'
+      | 'zipError'
+      | 'gpsDenied'
+      | 'gpsUnsupported'
+      | 'gpsTimeout'
+      | 'cityStateError'
+      | 'locationConflict'
+      | 'rentRangeError'
+      | undefined;
 
     const searchForm = document.querySelector<HTMLFormElement>('#rental-search');
     const locationInput = document.querySelector<HTMLInputElement>('#location-input');
@@ -637,6 +707,17 @@ import MainLayout from '@/layouts/MainLayout.astro';
     const emptyState = document.querySelector<HTMLElement>('#results-empty');
     const gpsButton = document.querySelector<HTMLButtonElement>('#gps-button');
     const gpsFeedback = document.querySelector<HTMLElement>('#gps-feedback');
+    const minRentInput = document.querySelector<HTMLInputElement>('#min-rent-input');
+    const propertyTypeInput = document.querySelector('#property-type') as HTMLSelectElement | null;
+    const bedroomsInput = document.querySelector('#bedrooms') as HTMLSelectElement | null;
+    const radiusInput = document.querySelector('#radius') as HTMLSelectElement | null;
+    const latitudeInput = document.querySelector<HTMLInputElement>('#latitude-input');
+    const longitudeInput = document.querySelector<HTMLInputElement>('#longitude-input');
+    const resultsPanel = document.querySelector<HTMLElement>('#rental-results');
+    const resultsList = document.querySelector<HTMLElement>('#listing-results');
+    const resultsRoot = resultsList ? createRoot(resultsList) : null;
+    let currentQuery: URLSearchParams | undefined;
+    let activeResults: RentalSearchResponse | undefined;
 
     function setLanguage(language: 'en' | 'es') {
       activeLanguage = language;
@@ -669,6 +750,7 @@ import MainLayout from '@/layouts/MainLayout.astro';
         const errorText = errorState.querySelector('span');
         if (errorText) errorText.textContent = translations[language][activeError];
       }
+      if (activeResults && resultsPanel && !resultsPanel.hidden) renderSearchResults(activeResults);
     }
 
     languageButtons.forEach((button) => {
@@ -717,39 +799,153 @@ import MainLayout from '@/layouts/MainLayout.astro';
       searchButton?.removeAttribute('disabled');
     }
 
+    function renderSearchResults(result: RentalSearchResponse) {
+      if (!resultsRoot || !resultsPanel) return;
+      activeResults = result;
+      const latitude = Number(currentQuery?.get('latitude'));
+      const longitude = Number(currentQuery?.get('longitude'));
+      const origin =
+        Number.isFinite(latitude) && Number.isFinite(longitude) && currentQuery?.has('latitude')
+          ? { latitude, longitude }
+          : undefined;
+      resultsRoot.render(
+        createElement(ListingResults, {
+          result,
+          origin,
+          language: activeLanguage,
+          onPage: (offset) => {
+            if (!currentQuery) return;
+            currentQuery.set('offset', String(offset));
+            void executeSearch(currentQuery, false);
+          },
+          onSort: (sort) => {
+            if (!currentQuery) return;
+            currentQuery.set('sort', sort);
+            void executeSearch(currentQuery, false);
+          },
+        }),
+      );
+      resultsPanel.hidden = false;
+    }
+
+    async function executeSearch(query: URLSearchParams, countAsSearch: boolean) {
+      activeError = undefined;
+      if (errorState) errorState.hidden = true;
+      if (emptyState) emptyState.hidden = true;
+      if (resultsPanel) resultsPanel.hidden = true;
+      if (loadingState) loadingState.hidden = false;
+      if (searchButton) searchButton.disabled = true;
+      try {
+        const response = await fetch(`/api/rentals?${query.toString()}`, {
+          headers: { Accept: 'application/json' },
+          signal: AbortSignal.timeout(12_000),
+        });
+        const payload = (await response.json().catch(() => null)) as
+          RentalSearchResponse | { error?: string } | null;
+        if (!response.ok) {
+          throw new Error(
+            payload && 'error' in payload && payload.error
+              ? payload.error
+              : translations[activeLanguage].apiError,
+          );
+        }
+        if (!payload || !('listings' in payload) || !Array.isArray(payload.listings)) {
+          throw new Error(translations[activeLanguage].apiError);
+        }
+        const result = payload as RentalSearchResponse;
+        renderSearchResults(result);
+        if (countAsSearch) {
+          searchCount += 1;
+          if (countLabel)
+            countLabel.textContent = translations[activeLanguage].searches(searchCount);
+        }
+      } catch (error) {
+        showSearchError(
+          error instanceof Error ? error.message : translations[activeLanguage].apiError,
+        );
+      } finally {
+        if (loadingState) loadingState.hidden = true;
+        if (searchButton) searchButton.disabled = false;
+      }
+    }
+
     searchForm?.addEventListener('submit', (event) => {
       event.preventDefault();
       const locationValue = locationInput?.value.trim() ?? '';
       const zipValue = zipInput?.value.trim() ?? '';
-      const hasCoordinates = Boolean(
-        document.querySelector<HTMLInputElement>('#latitude-input')?.value,
-      );
+      const latitude = latitudeInput?.value.trim() ?? '';
+      const longitude = longitudeInput?.value.trim() ?? '';
+      const hasCoordinates = Boolean(latitude || longitude);
+      const locationCount =
+        Number(Boolean(locationValue)) + Number(Boolean(zipValue)) + Number(hasCoordinates);
 
       if (zipValue && !/^\d{5}$/.test(zipValue)) {
         showSearchError(translations[activeLanguage].zipError, 'zipError');
         zipInput?.focus();
         return;
       }
-      if (!locationValue && !zipValue && !hasCoordinates) {
-        showSearchError(translations[activeLanguage].locationError, 'locationError');
+      if (locationCount !== 1) {
+        showSearchError(
+          locationCount === 0
+            ? translations[activeLanguage].locationError
+            : translations[activeLanguage].locationConflict,
+          locationCount === 0 ? 'locationError' : 'locationConflict',
+        );
         locationInput?.focus();
         return;
       }
 
-      if (searchTimer) window.clearTimeout(searchTimer);
-      activeError = undefined;
-      if (errorState) errorState.hidden = true;
-      if (emptyState) emptyState.hidden = true;
-      if (loadingState) loadingState.hidden = false;
-      if (searchButton) searchButton.disabled = true;
-      searchCount += 1;
-      if (countLabel) countLabel.textContent = translations[activeLanguage].searches(searchCount);
+      const query = new URLSearchParams();
+      if (zipValue) {
+        query.set('zipCode', zipValue);
+      } else if (hasCoordinates) {
+        if (!latitude || !longitude) {
+          showSearchError(translations[activeLanguage].locationConflict, 'locationConflict');
+          return;
+        }
+        query.set('latitude', latitude);
+        query.set('longitude', longitude);
+        query.set('radius', radiusInput?.value ?? '10');
+      } else {
+        const cityMatch = locationValue.match(/^(.+?),\s*([a-z]{2})$/i);
+        if (!cityMatch) {
+          showSearchError(translations[activeLanguage].cityStateError, 'cityStateError');
+          locationInput?.focus();
+          return;
+        }
+        query.set('city', cityMatch[1].trim());
+        query.set('state', cityMatch[2].toUpperCase());
+      }
 
-      searchTimer = window.setTimeout(() => {
-        if (loadingState) loadingState.hidden = true;
-        if (emptyState) emptyState.hidden = false;
-        searchButton?.removeAttribute('disabled');
-      }, 650);
+      const maximumRent = Number(budgetInput?.value ?? 2000);
+      const minimumRentValue = minRentInput?.value.trim() ?? '';
+      if (minimumRentValue && Number(minimumRentValue) > maximumRent) {
+        showSearchError(translations[activeLanguage].rentRangeError, 'rentRangeError');
+        minRentInput?.focus();
+        return;
+      }
+      query.set('maxRent', String(maximumRent));
+      if (minimumRentValue) query.set('minRent', String(Number(minimumRentValue)));
+
+      const propertyTypeMap: Record<string, string> = {
+        apartment: 'Apartment',
+        house: 'Single Family',
+        townhome: 'Townhouse',
+        condo: 'Condo',
+        manufactured: 'Manufactured',
+        'multi-family': 'Multi-Family',
+      };
+      const selectedType = propertyTypeInput?.value ?? 'any';
+      if (propertyTypeMap[selectedType]) query.set('propertyType', propertyTypeMap[selectedType]);
+      const selectedBedrooms = bedroomsInput?.value ?? 'any';
+      if (selectedBedrooms === 'studio') query.set('minBedrooms', '0');
+      else if (selectedBedrooms !== 'any') query.set('minBedrooms', selectedBedrooms);
+
+      query.set('limit', '20');
+      query.set('offset', '0');
+      query.set('sort', 'price_asc');
+      currentQuery = query;
+      void executeSearch(query, true);
     });
 
     gpsButton?.addEventListener('click', () => {

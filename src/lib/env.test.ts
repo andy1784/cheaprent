@@ -6,10 +6,29 @@ describe('validatePublicEnv', () => {
     expect(validatePublicEnv({})).toEqual({});
   });
 
-  it('requires the Supabase URL and anon key together', () => {
+  it('requires a Supabase URL and publishable key together', () => {
     expect(() => validatePublicEnv({ PUBLIC_SUPABASE_URL: 'https://example.supabase.co' })).toThrow(
-      /Set both/,
+      /Set PUBLIC_SUPABASE_URL/,
     );
+  });
+
+  it('accepts the recommended publishable key', () => {
+    expect(
+      validatePublicEnv({
+        PUBLIC_SUPABASE_URL: 'https://example.supabase.co',
+        PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test',
+      }).PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+    ).toBe('sb_publishable_test');
+  });
+
+  it('rejects configuring both public key formats', () => {
+    expect(() =>
+      validatePublicEnv({
+        PUBLIC_SUPABASE_URL: 'https://example.supabase.co',
+        PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test',
+        PUBLIC_SUPABASE_ANON_KEY: 'legacy-anon-test',
+      }),
+    ).toThrow(/Set only PUBLIC_SUPABASE_PUBLISHABLE_KEY/);
   });
 
   it('rejects invalid project URLs', () => {
