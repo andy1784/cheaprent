@@ -1,0 +1,30 @@
+---
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import '@/styles/global.css';
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'CheapRent | Affordable Rentals Near You',
+  description = 'Find affordable rentals near you. Set your budget, choose a home type, and search free.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col antialiased">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <Header />
+    <main id="main-content" class="flex-1"><slot /></main>
+    <Footer />
+  </body>
+</html>

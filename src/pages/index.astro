@@ -1,0 +1,788 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+---
+
+<MainLayout>
+  <div>
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span><span
+              data-en="A smarter way to find home"
+              data-es="Una forma más inteligente de encontrar hogar"
+              >A smarter way to find home</span
+            >
+          </p>
+          <h1 id="hero-title">
+            <span data-en="A home that fits" data-es="Un hogar que cabe">A home that fits</span><br
+            /><span class="headline-accent" data-en="your budget." data-es="en tu presupuesto."
+              >your budget.</span
+            >
+          </h1>
+          <p
+            class="hero-tagline"
+            data-en="Affordable Rentals Near You."
+            data-es="Alquileres accesibles cerca de ti."
+          >
+            Affordable Rentals Near You.
+          </p>
+          <p
+            class="hero-description"
+            data-en="A home search that starts with what matters most: your budget, your needs, and your next neighborhood."
+            data-es="Una búsqueda de vivienda que empieza con lo más importante: tu presupuesto, tus necesidades y tu próximo vecindario."
+          >
+            A home search that starts with what matters most: your budget, your needs, and your next
+            neighborhood.
+          </p>
+
+          <div class="trust-points" aria-label="CheapRent search benefits">
+            <span
+              ><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"
+                ><path
+                  d="m4 10 4 4 8-8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path></svg
+              ><span data-en="Search is free" data-es="Buscar es gratis">Search is free</span></span
+            >
+            <span
+              ><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"
+                ><path
+                  d="m4 10 4 4 8-8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path></svg
+              ><span data-en="Set your own budget" data-es="Elige tu presupuesto"
+                >Set your own budget</span
+              ></span
+            >
+          </div>
+        </div>
+
+        <aside
+          class="map-preview"
+          aria-label="Illustrative neighborhood map, not live listing data"
+        >
+          <div class="map-topline">
+            <span class="map-kicker"
+              ><span class="map-pulse" aria-hidden="true"></span><span
+                data-en="Your next neighborhood"
+                data-es="Tu próximo vecindario">Your next neighborhood</span
+              ></span
+            ><span class="map-compass" aria-hidden="true">N <b>↑</b></span>
+          </div>
+          <div class="map-art" aria-hidden="true">
+            <svg viewBox="0 0 640 460" preserveAspectRatio="xMidYMid slice" fill="none">
+              <rect width="640" height="460" fill="#EAF1F8"></rect>
+              <path
+                d="M-34 74 674 392M-28 302 590-36M123-35 356 494M379-41 124 497M679 153-22 451M548-35 720 367"
+                stroke="#fff"
+                stroke-width="21"></path>
+              <path
+                d="M-34 74 674 392M-28 302 590-36M123-35 356 494M379-41 124 497M679 153-22 451M548-35 720 367"
+                stroke="#CBD8E6"
+                stroke-width="1.5"></path>
+              <path
+                d="M85 16 294 453M568 20 342 448M23 368 612 97M13 105 627 374"
+                stroke="#fff"
+                stroke-width="11"></path>
+              <path
+                d="M85 16 294 453M568 20 342 448M23 368 612 97M13 105 627 374"
+                stroke="#D5E1EC"
+                stroke-width="1"></path>
+              <path
+                d="M0 227c89-22 139 28 219 8 79-19 125-63 213-46 88 18 126 48 208 22"
+                stroke="#C4DCCF"
+                stroke-width="27"></path>
+              <path
+                d="M0 227c89-22 139 28 219 8 79-19 125-63 213-46 88 18 126 48 208 22"
+                stroke="#A6C8B5"
+                stroke-width="1.5"></path>
+              <circle
+                cx="326"
+                cy="224"
+                r="111"
+                fill="#3778E5"
+                fill-opacity=".08"
+                stroke="#3778E5"
+                stroke-width="2"
+                stroke-dasharray="7 8"></circle>
+              <circle cx="326" cy="224" r="37" fill="#fff" fill-opacity=".8"></circle>
+              <path
+                d="M326 196c-15.5 0-28 12.5-28 28 0 21 28 49 28 49s28-28 28-49c0-15.5-12.5-28-28-28Z"
+                fill="#2563EB"></path>
+              <circle cx="326" cy="224" r="9" fill="#fff"></circle>
+              <circle cx="153" cy="155" r="4" fill="#9AB4CF"></circle><circle
+                cx="457"
+                cy="286"
+                r="4"
+                fill="#9AB4CF"></circle>
+              <circle cx="464" cy="121" r="4" fill="#9AB4CF"></circle><circle
+                cx="189"
+                cy="331"
+                r="4"
+                fill="#9AB4CF"></circle>
+            </svg>
+            <span class="map-area-label" data-en="SEARCH AREA" data-es="ÁREA DE BÚSQUEDA"
+              >SEARCH AREA</span
+            >
+            <span class="map-radius-label" data-en="10 MI RADIUS" data-es="RADIO DE 10 MI"
+              >10 MI RADIUS</span
+            >
+          </div>
+          <div class="map-caption">
+            <span class="map-caption-icon" aria-hidden="true"
+              ><svg viewBox="0 0 20 20" fill="none"
+                ><path
+                  d="M10 17s6-5.4 6-10a6 6 0 1 0-12 0c0 4.6 6 10 6 10Z"
+                  stroke="currentColor"
+                  stroke-width="1.7"></path><circle
+                  cx="10"
+                  cy="7"
+                  r="2"
+                  stroke="currentColor"
+                  stroke-width="1.7"></circle></svg
+              ></span
+            ><span
+              data-en="Illustrative map · not live listings"
+              data-es="Mapa ilustrativo · no son anuncios reales"
+              >Illustrative map · not live listings</span
+            >
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="search-form" class="search-section" aria-labelledby="search-title">
+      <div class="search-layout">
+        <div class="search-intro">
+          <p class="section-overline" data-en="START YOUR SEARCH" data-es="COMIENZA TU BÚSQUEDA">
+            START YOUR SEARCH
+          </p>
+          <h2
+            id="search-title"
+            data-en="Your filters. Your call."
+            data-es="Tus filtros. Tu elección."
+          >
+            Your filters. Your call.
+          </h2>
+          <p
+            data-en="Tell us what affordable looks like for you."
+            data-es="Cuéntanos qué significa accesible para ti."
+          >
+            Tell us what affordable looks like for you.
+          </p>
+        </div>
+
+        <form id="rental-search" class="search-card" novalidate>
+          <div class="location-grid">
+            <label class="field-group" for="location-input">
+              <span class="field-label"
+                ><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"
+                  ><path
+                    d="M10 17s6-5.4 6-10a6 6 0 1 0-12 0c0 4.6 6 10 6 10Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"></path><circle
+                    cx="10"
+                    cy="7"
+                    r="2"
+                    stroke="currentColor"
+                    stroke-width="1.6"></circle></svg
+                ><span data-en="City or neighborhood" data-es="Ciudad o vecindario"
+                  >City or neighborhood</span
+                ></span
+              >
+              <input
+                id="location-input"
+                name="location"
+                type="text"
+                autocomplete="address-level2"
+                placeholder="e.g. Austin, TX"
+                data-placeholder-en="e.g. Austin, TX"
+                data-placeholder-es="p. ej., Austin, TX"
+              />
+            </label>
+            <label class="field-group" for="zip-input">
+              <span class="field-label"
+                ><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"
+                  ><path
+                    d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"></path><path
+                    d="M6 8h.01M9 8h.01M12 8h.01M6 11h.01M9 11h.01M12 11h.01M6 14h.01M9 14h.01"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"></path></svg
+                ><span data-en="ZIP code" data-es="Código postal">ZIP code</span><span
+                  class="field-optional"
+                  data-en="Optional"
+                  data-es="Opcional">Optional</span
+                ></span
+              >
+              <input
+                id="zip-input"
+                name="postalCode"
+                type="text"
+                inputmode="numeric"
+                autocomplete="postal-code"
+                maxlength="5"
+                pattern="[0-9]{5}"
+                placeholder="5-digit ZIP"
+                data-placeholder-en="5-digit ZIP"
+                data-placeholder-es="Código postal de 5 dígitos"
+                aria-describedby="zip-hint"
+              />
+              <span
+                id="zip-hint"
+                class="sr-only"
+                data-en="Enter a five-digit ZIP code."
+                data-es="Escribe un código postal de cinco dígitos."
+                >Enter a five-digit ZIP code.</span
+              >
+            </label>
+          </div>
+
+          <div class="gps-row">
+            <button id="gps-button" class="gps-button" type="button">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"
+                ><circle cx="10" cy="10" r="6.2" stroke="currentColor" stroke-width="1.6"
+                ></circle><circle cx="10" cy="10" r="2" fill="currentColor"></circle><path
+                  d="M10 1.8v2.1M10 16.1v2.1M18.2 10h-2.1M3.9 10H1.8"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"></path></svg
+              >
+              <span data-en="Use my current location" data-es="Usar mi ubicación actual"
+                >Use my current location</span
+              >
+            </button>
+            <span id="gps-feedback" class="gps-feedback" role="status" hidden></span>
+          </div>
+          <input id="latitude-input" name="latitude" type="hidden" />
+          <input id="longitude-input" name="longitude" type="hidden" />
+
+          <div class="budget-block">
+            <div class="budget-heading">
+              <label for="budget-input" class="field-label"
+                ><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"
+                  ><path
+                    d="M10 2.5v15M14.3 5.5H8.4a2.4 2.4 0 0 0 0 4.8h3.2a2.4 2.4 0 0 1 0 4.8H5.7"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"></path></svg
+                ><span data-en="Monthly budget" data-es="Presupuesto mensual">Monthly budget</span
+                ></label
+              ><output id="budget-output" for="budget-input" aria-live="polite"
+                >$2,000 <span data-en="/ month max" data-es="/ máximo al mes">/ month max</span
+                ></output
+              >
+            </div>
+            <input
+              id="budget-input"
+              class="budget-slider"
+              name="maxRent"
+              type="range"
+              min="500"
+              max="6000"
+              step="100"
+              value="2000"
+              aria-describedby="budget-scale"
+            />
+            <div id="budget-scale" class="slider-scale">
+              <span>$500</span><span id="affordability-note" class="affordability-note"
+                ><span class="affordability-dot" aria-hidden="true"></span><span
+                  data-en="Affordable means your number"
+                  data-es="Accesible es tu presupuesto">Affordable means your number</span
+                ></span
+              ><span>$6,000+</span>
+            </div>
+          </div>
+
+          <div class="select-grid">
+            <label class="field-group select-group" for="property-type">
+              <span class="field-label"
+                ><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"
+                  ><path
+                    d="M3 16.5V5.8A1.8 1.8 0 0 1 4.8 4h10.4A1.8 1.8 0 0 1 17 5.8v10.7H3Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"></path><path
+                    d="M6.5 7.2h2M11.5 7.2h2M6.5 10.5h2M11.5 10.5h2M8 16.5v-3h4v3"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"></path></svg
+                ><span data-en="Property type" data-es="Tipo de vivienda">Property type</span></span
+              >
+              <span class="select-wrap"
+                ><select id="property-type" name="propertyType"
+                  ><option value="any" data-en="Any type" data-es="Cualquier tipo">Any type</option
+                  ><option value="apartment" data-en="Apartment" data-es="Apartamento"
+                    >Apartment</option
+                  ><option value="house" data-en="House" data-es="Casa">House</option><option
+                    value="townhome"
+                    data-en="Townhome"
+                    data-es="Casa adosada">Townhome</option
+                  ><option value="condo" data-en="Condo" data-es="Condominio">Condo</option></select
+                ><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"
+                  ><path
+                    d="m4 6 4 4 4-4"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"></path></svg
+                ></span
+              >
+            </label>
+            <label class="field-group select-group" for="bedrooms">
+              <span class="field-label"
+                ><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"
+                  ><path
+                    d="M3 15.5V6.8M17 15.5V9.8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2M3 12.5h14M5.3 7.8V6.5a1.5 1.5 0 0 1 3 0v1.3M11.7 7.8V6.5a1.5 1.5 0 0 1 3 0v1.3M3 15.5v1M17 15.5v1"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"></path></svg
+                ><span data-en="Bedrooms" data-es="Habitaciones">Bedrooms</span></span
+              >
+              <span class="select-wrap"
+                ><select id="bedrooms" name="bedrooms"
+                  ><option value="any" data-en="Any" data-es="Cualquiera">Any</option><option
+                    value="studio"
+                    data-en="Studio"
+                    data-es="Estudio">Studio</option
+                  ><option value="1" data-en="1+ bedroom" data-es="1+ habitación">1+ bedroom</option
+                  ><option value="2" data-en="2+ bedrooms" data-es="2+ habitaciones"
+                    >2+ bedrooms</option
+                  ><option value="3" data-en="3+ bedrooms" data-es="3+ habitaciones"
+                    >3+ bedrooms</option
+                  ><option value="4" data-en="4+ bedrooms" data-es="4+ habitaciones"
+                    >4+ bedrooms</option
+                  ></select
+                ><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"
+                  ><path
+                    d="m4 6 4 4 4-4"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"></path></svg
+                ></span
+              >
+            </label>
+            <label class="field-group select-group" for="radius">
+              <span class="field-label"
+                ><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"
+                  ><circle
+                    cx="10"
+                    cy="10"
+                    r="7"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-dasharray="2 2"></circle><circle
+                    cx="10"
+                    cy="10"
+                    r="2"
+                    fill="currentColor"></circle></svg
+                ><span data-en="Search radius" data-es="Radio de búsqueda">Search radius</span
+                ></span
+              >
+              <span class="select-wrap"
+                ><select id="radius" name="radius"
+                  ><option value="5" data-en="5 miles" data-es="5 millas">5 miles</option><option
+                    value="10"
+                    selected
+                    data-en="10 miles"
+                    data-es="10 millas">10 miles</option
+                  ><option value="25" data-en="25 miles" data-es="25 millas">25 miles</option
+                  ><option value="50" data-en="50 miles" data-es="50 millas">50 miles</option
+                  ></select
+                ><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"
+                  ><path
+                    d="m4 6 4 4 4-4"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"></path></svg
+                ></span
+              >
+            </label>
+          </div>
+
+          <div id="search-error" class="search-error" role="alert" hidden>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"
+              ><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"
+              ></circle><path
+                d="M10 6v4M10 13.2v.1"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"></path></svg
+            >
+            <span
+              data-en="Add a city or ZIP code, or use your current location."
+              data-es="Escribe una ciudad o código postal, o usa tu ubicación actual."
+              >Add a city or ZIP code, or use your current location.</span
+            >
+          </div>
+
+          <div class="search-submit-row">
+            <button id="find-rentals" class="primary-button" type="submit"
+              ><span data-en="Find rentals" data-es="Buscar alquileres">Find rentals</span><svg
+                viewBox="0 0 20 20"
+                fill="none"
+                aria-hidden="true"
+                ><path
+                  d="M4 10h12M10 4l6 6-6 6"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path></svg
+              ></button
+            >
+            <p class="free-search-note">
+              <span class="free-search-check" aria-hidden="true">✓</span><span
+                data-en="Free search"
+                data-es="Búsqueda gratis">Free search</span
+              ><span class="free-search-divider" aria-hidden="true">·</span><span
+                id="search-count-label"
+                data-en="0 searches this visit"
+                data-es="0 búsquedas en esta visita">0 searches this visit</span
+              >
+            </p>
+          </div>
+          <p
+            class="form-disclaimer"
+            data-en="Search preview only. Live rental listings are not connected yet."
+            data-es="Vista previa de búsqueda. Los anuncios de alquiler en vivo aún no están conectados."
+          >
+            Search preview only. Live rental listings are not connected yet.
+          </p>
+        </form>
+
+        <div
+          id="search-loading"
+          class="state-card loading-state"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <span class="loading-spinner" aria-hidden="true"></span><span
+            data-en="Preparing your search…"
+            data-es="Preparando tu búsqueda…">Preparing your search…</span
+          >
+        </div>
+        <div id="results-empty" class="state-card empty-state" role="status" aria-live="polite">
+          <span class="empty-icon" aria-hidden="true"
+            ><svg viewBox="0 0 32 32" fill="none"
+              ><path
+                d="M5 14.5 16 5l11 9.5v12H5v-12Z"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"></path><path
+                d="M12 26.5v-9h8v9M9 13h.01M23 13h.01"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path></svg
+            ></span
+          >
+          <div>
+            <h3
+              id="empty-title"
+              data-en="Live listings are coming soon"
+              data-es="Los anuncios en vivo llegarán pronto"
+            >
+              Live listings are coming soon
+            </h3><p
+              id="empty-description"
+              data-en="This is a search preview, not a listing feed. Verified rental sources are not connected, so no properties are shown."
+              data-es="Esta es una vista previa de búsqueda, no un listado de anuncios. Las fuentes verificadas aún no están conectadas, por eso no mostramos viviendas."
+            >
+              This is a search preview, not a listing feed. Verified rental sources are not
+              connected, so no properties are shown.
+            </p>
+          </div>
+          <span class="preview-badge" data-en="PREVIEW" data-es="VISTA PREVIA">PREVIEW</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="how-section" aria-labelledby="how-title">
+      <div class="how-inner">
+        <div class="how-heading">
+          <p
+            class="section-overline"
+            data-en="A CLEARER WAY TO LOOK"
+            data-es="UNA FORMA MÁS CLARA DE BUSCAR"
+          >
+            A CLEARER WAY TO LOOK
+          </p><h2
+            id="how-title"
+            data-en="Start with what you can afford."
+            data-es="Empieza con lo que puedes pagar."
+          >
+            Start with what you can afford.
+          </h2>
+        </div>
+        <div class="how-points">
+          <article>
+            <span class="step-icon" aria-hidden="true"
+              ><svg viewBox="0 0 24 24" fill="none"
+                ><path
+                  d="M12 3v18M17 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H6"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"></path></svg
+              ></span
+            ><h3 data-en="Set your monthly max" data-es="Elige tu máximo mensual">
+              Set your monthly max
+            </h3><p
+              data-en="Choose a budget that feels right for your household."
+              data-es="Elige un presupuesto adecuado para tu hogar."
+            >
+              Choose a budget that feels right for your household.
+            </p>
+          </article>
+          <article>
+            <span class="step-icon" aria-hidden="true"
+              ><svg viewBox="0 0 24 24" fill="none"
+                ><path
+                  d="M4 19V5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5V19H4Z"
+                  stroke="currentColor"
+                  stroke-width="1.7"></path><path
+                  d="M8 8h2M14 8h2M8 12h2M14 12h2M10 19v-4h4v4"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"></path></svg
+              ></span
+            ><h3 data-en="Shape your search" data-es="Define tu búsqueda">Shape your search</h3><p
+              data-en="Pick the home type, bedroom count, and area that suit you."
+              data-es="Elige el tipo de vivienda, habitaciones y zona que prefieres."
+            >
+              Pick the home type, bedroom count, and area that suit you.
+            </p>
+          </article>
+          <article>
+            <span class="step-icon" aria-hidden="true"
+              ><svg viewBox="0 0 24 24" fill="none"
+                ><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"
+                ></circle><path
+                  d="m16 16 4.5 4.5M8 10.8h5.6M10.8 8v5.6"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"></path></svg
+              ></span
+            ><h3 data-en="Explore with clarity" data-es="Explora con claridad">
+              Explore with clarity
+            </h3><p
+              data-en="We’ll show verified sources when live rental data is available."
+              data-es="Mostraremos fuentes verificadas cuando haya datos de alquiler en vivo."
+            >
+              We’ll show verified sources when live rental data is available.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const languageButtons = document.querySelectorAll<HTMLButtonElement>('[data-language]');
+    const translations = {
+      en: {
+        searches: (count: number) => `${count} ${count === 1 ? 'search' : 'searches'} this visit`,
+        loading: 'Preparing your search…',
+        emptyTitle: 'Live listings are coming soon',
+        emptyDescription:
+          'This is a search preview, not a listing feed. Verified rental sources are not connected, so no properties are shown.',
+        locationError: 'Add a city or ZIP code, or use your current location.',
+        zipError: 'Enter a valid five-digit ZIP code.',
+        gpsSuccess: 'Current location added to your search area.',
+        gpsDenied: 'Location access is unavailable. Enter a city or ZIP code instead.',
+        gpsUnsupported: 'Location is not supported here. Enter a city or ZIP code instead.',
+        gpsTimeout: 'Location took too long. Try again or enter a city or ZIP code.',
+      },
+      es: {
+        searches: (count: number) =>
+          `${count} ${count === 1 ? 'búsqueda' : 'búsquedas'} en esta visita`,
+        loading: 'Preparando tu búsqueda…',
+        emptyTitle: 'Los anuncios en vivo llegarán pronto',
+        emptyDescription:
+          'Esta es una vista previa de búsqueda, no un listado de anuncios. Las fuentes verificadas aún no están conectadas, por eso no mostramos viviendas.',
+        locationError: 'Escribe una ciudad o código postal, o usa tu ubicación actual.',
+        zipError: 'Escribe un código postal válido de cinco dígitos.',
+        gpsSuccess: 'Ubicación actual añadida a tu búsqueda.',
+        gpsDenied: 'No se puede acceder a tu ubicación. Escribe una ciudad o código postal.',
+        gpsUnsupported: 'La ubicación no está disponible aquí. Escribe una ciudad o código postal.',
+        gpsTimeout:
+          'La ubicación tardó demasiado. Inténtalo de nuevo o escribe una ciudad o código postal.',
+      },
+    };
+
+    let activeLanguage: 'en' | 'es' = 'en';
+    let searchCount = 0;
+    let searchTimer: number | undefined;
+    let activeError:
+      'locationError' | 'zipError' | 'gpsDenied' | 'gpsUnsupported' | 'gpsTimeout' | undefined;
+
+    const searchForm = document.querySelector<HTMLFormElement>('#rental-search');
+    const locationInput = document.querySelector<HTMLInputElement>('#location-input');
+    const zipInput = document.querySelector<HTMLInputElement>('#zip-input');
+    const budgetInput = document.querySelector<HTMLInputElement>('#budget-input');
+    const budgetOutput = document.querySelector<HTMLOutputElement>('#budget-output');
+    const searchButton = document.querySelector<HTMLButtonElement>('#find-rentals');
+    const countLabel = document.querySelector<HTMLElement>('#search-count-label');
+    const errorState = document.querySelector<HTMLElement>('#search-error');
+    const loadingState = document.querySelector<HTMLElement>('#search-loading');
+    const emptyState = document.querySelector<HTMLElement>('#results-empty');
+    const gpsButton = document.querySelector<HTMLButtonElement>('#gps-button');
+    const gpsFeedback = document.querySelector<HTMLElement>('#gps-feedback');
+
+    function setLanguage(language: 'en' | 'es') {
+      activeLanguage = language;
+      document.documentElement.lang = language;
+      document.querySelectorAll<HTMLElement>('[data-en][data-es]').forEach((element) => {
+        element.textContent = element.dataset[language] ?? '';
+      });
+      document
+        .querySelectorAll<HTMLInputElement>('[data-placeholder-en][data-placeholder-es]')
+        .forEach((input) => {
+          input.placeholder =
+            language === 'en'
+              ? (input.dataset.placeholderEn ?? '')
+              : (input.dataset.placeholderEs ?? '');
+        });
+      languageButtons.forEach((button) =>
+        button.setAttribute('aria-pressed', String(button.dataset.language === language)),
+      );
+      document
+        .querySelector<HTMLElement>('[data-language-group]')
+        ?.setAttribute('aria-label', language === 'en' ? 'Choose language' : 'Elegir idioma');
+      updateMobileMenuLabel();
+      if (countLabel) countLabel.textContent = translations[language].searches(searchCount);
+      const budgetText = document.querySelector<HTMLElement>('#budget-output span');
+      if (budgetText)
+        budgetText.textContent = language === 'en' ? '/ month max' : '/ máximo al mes';
+      if (gpsFeedback?.hidden === false)
+        gpsFeedback.textContent = translations[language].gpsSuccess;
+      if (activeError && errorState && !errorState.hidden) {
+        const errorText = errorState.querySelector('span');
+        if (errorText) errorText.textContent = translations[language][activeError];
+      }
+    }
+
+    languageButtons.forEach((button) => {
+      button.addEventListener('click', () =>
+        setLanguage(button.dataset.language === 'es' ? 'es' : 'en'),
+      );
+    });
+
+    const mobileMenu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+    function updateMobileMenuLabel() {
+      const mobileMenuButton = mobileMenu?.querySelector('summary');
+      if (!mobileMenuButton) return;
+      const label =
+        activeLanguage === 'en'
+          ? mobileMenu?.open
+            ? 'Close navigation menu'
+            : 'Open navigation menu'
+          : mobileMenu?.open
+            ? 'Cerrar menú de navegación'
+            : 'Abrir menú de navegación';
+      mobileMenuButton.setAttribute('aria-label', label);
+    }
+    mobileMenu?.addEventListener('toggle', updateMobileMenuLabel);
+
+    function updateBudget() {
+      if (!budgetInput || !budgetOutput) return;
+      const amount = Number(budgetInput.value).toLocaleString(
+        activeLanguage === 'es' ? 'es-US' : 'en-US',
+      );
+      const suffix = activeLanguage === 'en' ? '/ month max' : '/ máximo al mes';
+      budgetOutput.innerHTML = `$${amount} <span>${suffix}</span>`;
+      budgetInput.style.setProperty(
+        '--range-progress',
+        `${((Number(budgetInput.value) - 500) / 5500) * 100}%`,
+      );
+    }
+    budgetInput?.addEventListener('input', updateBudget);
+
+    function showSearchError(message: string, key?: typeof activeError) {
+      if (!errorState) return;
+      activeError = key;
+      const errorText = errorState.querySelector('span');
+      if (errorText) errorText.textContent = message;
+      errorState.hidden = false;
+      loadingState?.setAttribute('hidden', '');
+      searchButton?.removeAttribute('disabled');
+    }
+
+    searchForm?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const locationValue = locationInput?.value.trim() ?? '';
+      const zipValue = zipInput?.value.trim() ?? '';
+      const hasCoordinates = Boolean(
+        document.querySelector<HTMLInputElement>('#latitude-input')?.value,
+      );
+
+      if (zipValue && !/^\d{5}$/.test(zipValue)) {
+        showSearchError(translations[activeLanguage].zipError, 'zipError');
+        zipInput?.focus();
+        return;
+      }
+      if (!locationValue && !zipValue && !hasCoordinates) {
+        showSearchError(translations[activeLanguage].locationError, 'locationError');
+        locationInput?.focus();
+        return;
+      }
+
+      if (searchTimer) window.clearTimeout(searchTimer);
+      activeError = undefined;
+      if (errorState) errorState.hidden = true;
+      if (emptyState) emptyState.hidden = true;
+      if (loadingState) loadingState.hidden = false;
+      if (searchButton) searchButton.disabled = true;
+      searchCount += 1;
+      if (countLabel) countLabel.textContent = translations[activeLanguage].searches(searchCount);
+
+      searchTimer = window.setTimeout(() => {
+        if (loadingState) loadingState.hidden = true;
+        if (emptyState) emptyState.hidden = false;
+        searchButton?.removeAttribute('disabled');
+      }, 650);
+    });
+
+    gpsButton?.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        showSearchError(translations[activeLanguage].gpsUnsupported, 'gpsUnsupported');
+        return;
+      }
+      gpsButton.disabled = true;
+      if (gpsFeedback) gpsFeedback.hidden = true;
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const latitude = document.querySelector<HTMLInputElement>('#latitude-input');
+          const longitude = document.querySelector<HTMLInputElement>('#longitude-input');
+          if (latitude) latitude.value = String(position.coords.latitude);
+          if (longitude) longitude.value = String(position.coords.longitude);
+          if (gpsFeedback) {
+            gpsFeedback.textContent = translations[activeLanguage].gpsSuccess;
+            gpsFeedback.hidden = false;
+          }
+          gpsButton.disabled = false;
+          if (errorState) errorState.hidden = true;
+          activeError = undefined;
+        },
+        (error) => {
+          const timedOut = error.code === error.TIMEOUT;
+          const key = timedOut ? 'gpsTimeout' : 'gpsDenied';
+          showSearchError(translations[activeLanguage][key], key);
+          gpsButton.disabled = false;
+        },
+        { enableHighAccuracy: false, maximumAge: 60_000, timeout: 8_000 },
+      );
+    });
+
+    updateBudget();
+  </script>
+</MainLayout>
